@@ -1,0 +1,33 @@
+part 1
+
+Hn = SUM((N%En)*En*10)
+
+ex
+
+E             House
+      1 2 3 4 5 6 7 8 9 0 1 2 3 4 5
+t1    1
+t2    2 1
+t3    3 2 1
+t4    4 3 2 1
+
+
+      1   2     3        (M-3) (M-2) (M-1) M
+tN    N (N-1) (n-2) ....   4     3     2   1
+
+
+N = number of elves
+M = house number
+
+❯ DEBUG=true ruby 20.rb part1 input.txt
+TARGET: 36000000
+HOUSE: 831600 SUM: 36902400Part 1: 831600
+
+❯ DEBUG=true ruby 20.rb part2 input.txt
+TARGET: 36000000
+LOWER LIMIT: 720000 GIFTS: 7920000
+UPPER LIMIT: 3272727 SUM: 47999996
+SUM OF 719999: 0
+HOUSE: 2160000 SUM: 43560000 PERCENT: 121.0Part 2: 2160000
+
+
