@@ -1,0 +1,47 @@
+Advent of Code 2026 solutions in ruby. If you don't want your try
+at a solution to be spoiled, don't look at this code.
+
+All code can be run as follows:
+
+```bash
+# Run the Part 1 code against the sample input
+ruby 01.rb part1 sample.txt
+# Run part 2 solution against the sample input
+ruby 01.rb part2 sample.txt
+```
+
+Per the request of the AoC authors, I will not be publishing
+my inputs for the puzzles.
+
+Many of the solutions use utility code found in the `common`
+directory that is at the same level as the year directories.
+Be sure when you run such solutions that the common directory
+can be found relative to the code correctly. If you checkout
+this entire git repo, you will create a proper strucure
+
+```
+├── 2025
+│   ├── 01
+│   ├── 02
+│   ├── 03
+...
+│   ├── 21
+│   ├── 22
+│   ├── 23
+│   ├── 24
+│   └── 25
+└── common
+```
+
+Some solutions support detailed DEBUG output, but be careful, this
+can spew tons of output if run against the full input
+
+```bash
+DEBUG=true ruby 06.rb part1 sample.txt
+```
+
+* Day 1
+  * Part 1: Build a hash of counts, sort it, grab the top 3 entries, multiply the keys together
+  * Part 2: Same as part 1, but reverse sort it
+
+* Day 2
