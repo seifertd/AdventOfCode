@@ -45,3 +45,14 @@ DEBUG=true ruby 06.rb part1 sample.txt
   * Part 2: Same as part 1, but reverse sort it
 
 * Day 2
+  * Trick for both parts is to figure out how to efficiently calculate the distance of each waypoint
+    without having to maintain tons of state like current index in the waypoint pattern. I decided to
+    compute the index of the next waypoint in the pattern. The distance is then just the index, but if
+    the index is 0, the distance is 6 (since you "wrap around" to the next r). Then you can rotate the
+    waypoint pattern around that index so that the calculation is the same for the next waypoint. Ruby
+    has a handy method to do just that called `rotate!` on the Array object
+  * Part 2: instead of just walking the waypoint "program", find all uniq waypoints in the program, 
+    remove the one with the largest distance, do the pattern index rotation thing and repeat until the
+    program is empty.
+
+* Day 3  
