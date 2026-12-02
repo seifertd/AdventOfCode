@@ -7,10 +7,18 @@ class Solution
     nums
   end
   def part1
-    get_counts.sort_by { |k,v| -v }.take(3).map{ |a| a.first }.inject(:*)
+    get_counts.
+      sort_by { |k,v| -v }.
+      take(3).
+      map(&:first).
+      inject(:*)
   end
   def part2
-    get_counts.sort_by { |k,v| v }.take(3).map{ |a| a.first }.inject(:*)
+    get_counts.
+      sort_by { |k,v| v }.
+      take(3).
+      map(&:first).
+      inject(:*)
   end
   def input
     if block_given?
