@@ -1,4 +1,4 @@
-require '../../common/point.rb'
+require_relative '../../common/point.rb'
 class Point
   def neighbors(rows, cols)
     [
