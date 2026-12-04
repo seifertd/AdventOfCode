@@ -56,3 +56,5 @@ DEBUG=true ruby 06.rb part1 sample.txt
     program is empty.
 
 * Day 3  
+  * Part 1: calculating axis aligned squares is easy, just iterate over each point, treat it as the top left corner of a square and calculate all possible squares there.
+  * Part 2: this stumped me overnight. The trick was realizing the defintion of "square" here is shapes with equal taxi distance sides. Then be careful to not generate duplicatesj
