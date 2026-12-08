@@ -50,6 +50,12 @@ Point = Struct.new(:x, :y, :z) do
   def neg
     Point.new(-x, -y, -(z||0))
   end
+  def sub(other)
+    self.add(other.neg)
+  end
+  def eql?(other)
+    self.x == other.x && self.y == other.y && (self.z||0) == (other.z||0)
+  end
   def direction_from(other, compass = true)
     dx = self.x - other.x
     dy = self.y - other.y
