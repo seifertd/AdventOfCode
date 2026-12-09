@@ -16,10 +16,16 @@ class Solution
     debug { "Read graph, number of nodes = #{@nodes.size} Grid Size: #{@grid_size}\n" }
   end
 
-  def print_grid(grid)
+  def print_grid(grid, show_only = ['1','2','3','2026'])
     debug {
       grid.map do |row|
-        row.join(" ")
+        row.map do |node|
+          if show_only.include?(node)
+            node == '2026' ? '#' : node
+          else
+            '.'
+          end
+        end.join(" ")
       end.join("\n") + "\n"
     }
   end
@@ -33,6 +39,46 @@ class Solution
   def part2
     parse
     fill_grid
+    print_grid(@grid)
+    translate = [
+      [ @coords['1'], Point.new(47,30) ],
+      [ @coords['2'], Point.new(29,59) ],
+      [ @coords['3'], Point.new(56,35) ]
+    ]
+    transforms = [
+      ->(p) { Point.new(p.x, p.y) },     # identity
+      ->(p) { Point.new(p.y, -p.x) },    # rotate 90
+      ->(p) { Point.new(-p.x, -p.y) },   # rotate 180
+      ->(p) { Point.new(-p.y, p.x) },    # rotate 270
+      ->(p) { Point.new(-p.x, p.y) },    # mirror rows
+      ->(p) { Point.new(p.x, -p.y) },    # mirror cols
+      ->(p) { Point.new(p.y, p.x) },     # transpose
+      ->(p) { Point.new(-p.y, -p.x) }    # anti transpose
+    ]
+    s, t = translate.first
+    transform = transforms.filter_map do |f|
+      r = f.(s)
+      d = t.sub(r)
+      ok = translate.all? do |p, q|
+        a = f.(p)
+        a.add(d).eql?(q)
+      end
+      ok ? [f, d] : nil
+    end
+
+    if transform.size != 1
+      raise "Ambiguous input, they are all on a straight line"
+    elsif transform.size == 0
+      raise "Input is not consistent"
+    end
+    f, d = transform.first
+    f.(@coords['2026']).add(d)
+  end
+
+  def part2_old
+    parse
+    fill_grid
+    print_grid(@grid)
     desired = { '1' => Point.new(47,30),
                 '2' => Point.new(29,59),
                 '3' => Point.new(56,35) }
@@ -112,10 +158,14 @@ class Solution
       @grid[r][c] = n
       @coords[n] = Point.new(r,c)
     end
+    debug { "Node 1: #{@coords['1']}\n" }
+    debug { "Node 2: #{@coords['2']}\n" }
+    debug { "Node 3: #{@coords['3']}\n" }
+    debug { "Node 2026: #{@coords['2026']}\n" }
   rescue Exception => e
     puts "ERROR: #{e}"
     puts e.backtrace
-    print_grid(grid)
+    print_grid(@grid)
     raise e
   end
   def input

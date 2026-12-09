@@ -1,0 +1,9 @@
+Some general observations:
+
+1. For some barcodes, we want to find the smallest repeating pattern. That becomes the answer
+2. We can preprocess the codes and remove any character from the end that matches the first character
+3. As we develop attempts, we can apply 2. at any point. Do we need to try both?
+5. Special case any pattern with exactly one char and the rest ? reduces to a barcode consisting of just the character
+6. Another special case: any pattern consisting of just ? can be replaced with just a single character
+7. any series of ? followed by a letter at the end can be replaced by that letter.
+8. ?xy can be replaced by yx
