@@ -58,3 +58,24 @@ DEBUG=true ruby 06.rb part1 sample.txt
 * Day 3  
   * Part 1: calculating axis aligned squares is easy, just iterate over each point, treat it as the top left corner of a square and calculate all possible squares there.
   * Part 2: this stumped me overnight. The trick was realizing the defintion of "square" here is shapes with equal taxi distance sides. Then be careful to not generate duplicates by rotating in the same way at each top left anchor point and prune agressively. Even so, the fans on my laptop started whirring. I'm sure there is a more elegant way.
+
+* Day 4: Took a full week and some hints to get this one. All week I was
+  thinking about heuristics: a pattern like such is length 1, etc. That
+  works fine with the sample, but even then, there were two barcodes that
+  I couldn't figure out a heuristic. I then asked AI for a hint (no solution)
+  and it suggested brute force. You should always try to brute force
+  first, not sure why I spun my wheels so long ... anyway ...
+  * Part 1: Just find all repeated permutations of the 6 colors at all 
+    lengths from 1 to the size of the barcode you are matching. Ruby's
+    Array object has a method for doing this. Some simple code to
+    figure out if the generated pattern conforms to the pattern
+    made short work of part 1.
+  * Part 2: The brute force breaks down of course. However, the method
+    for checking if a proposed pattern fits the bar code gave me an idea:
+    there are known colors in the bar code, generate patterns that conform
+    to that. I just ended up trying each char in the barcode, even if
+    it was unknown. Then in the fit function, keep track of unknown
+    colors in the pattern and if while checking, they are forced to be
+    a specific color, note that. Keep applying the pattern to the barcode
+    and if you find a color that doesn't match a previously fitted color,
+    that pattern does not work. Super quick.

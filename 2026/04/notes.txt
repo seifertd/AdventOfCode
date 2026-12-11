@@ -6,4 +6,7 @@ Some general observations:
 5. Special case any pattern with exactly one char and the rest ? reduces to a barcode consisting of just the character
 6. Another special case: any pattern consisting of just ? can be replaced with just a single character
 7. any series of ? followed by a letter at the end can be replaced by that letter.
+8. Any run of ? at end can be chopped
+9. For interior ??:
+   a. 
 8. ?xy can be replaced by yx

@@ -75,35 +75,6 @@ class Solution
     f.(@coords['2026']).add(d)
   end
 
-  def part2_old
-    parse
-    fill_grid
-    print_grid(@grid)
-    desired = { '1' => Point.new(47,30),
-                '2' => Point.new(29,59),
-                '3' => Point.new(56,35) }
-    diff = nil
-    ans = ""
-    ['1','2','3','2026'].each do |n|
-      str = "#{n}: #{@coords[n]} => #{desired[n]}"
-      if n != '2026'
-        ndiff = desired[n].sub(@coords[n])
-        if diff && !diff.eql?(ndiff)
-          raise "Inconsistent diff: #{ndiff} old diff: #{diff}"
-        end
-        diff = ndiff
-        str << " diff: #{diff}"
-      else
-        raise "No diff" if diff.nil?
-        ans = @coords[n].add(diff)
-        str << ans.to_s
-      end
-      str << "\n"
-      debug { str }
-    end
-    "#{ans.x},#{ans.y}"
-  end
-
   def fill_grid
     @grid = Array.new(@grid_size) { Array.new(@grid_size) { '.' } }
     # Find the four corners, they will have exactly 2 connections each
