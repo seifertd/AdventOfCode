@@ -41,6 +41,25 @@ Point = Struct.new(:x, :y, :z) do
   def dist_comps(other)
     Point.new(other.x - x, other.y - y, ((other.z||0) - (z||0)))
   end
+  def to_r
+    Point.new(Rational(x), Rational(y), z && Rational(z))
+  end
+  def /(other)
+    raise "Point only supports / by Numeric, got: #{other.inspect}" unless other.is_a?(Numeric)
+    Point.new(self.x / other, self.y / other, self.z && (self.z / other))
+  end
+  def *(other)
+    raise "Point only supports * by Numeric, got: #{other.inspect}" unless other.is_a?(Numeric)
+    Point.new(self.x * other, self.y * other, self.z && (self.z * other))
+  end
+  def -(other)
+    raise "Point only supports - by Numeric, got: #{other.inspect}" unless other.is_a?(Numeric)
+    Point.new(self.x - other, self.y - other, self.z && (self.z - other))
+  end
+  def +(other)
+    raise "Point only supports + by Numeric, got: #{other.inspect}" unless other.is_a?(Numeric)
+    Point.new(self.x + other, self.y + other, self.z && (self.z + other))
+  end
   def add(other)
     Point.new(other.x + x, other.y + y, ((other.z||0) + (z||0)))
   end
