@@ -79,3 +79,24 @@ DEBUG=true ruby 06.rb part1 sample.txt
     a specific color, note that. Keep applying the pattern to the barcode
     and if you find a color that doesn't match a previously fitted color,
     that pattern does not work. Super quick.
+
+* Day 5: Another long time thinking about this, though part 1 was relatively easy
+  * Part 1: probably inefficient recursive solution that tries all button presses until we exceed 3. Bail fast if a solution is found. This code is not going to work for part 2
+  * Part 2: yeah, no, part1 code won't work ... moved on
+
+* Day 6: 
+  * Part 1: This was easy once I wrote code to fill an actual unit grid with the lights. This was easy because the 4 corners are the lights with only 2 connections. Pick one, place it at the top left, then find nodes that match the positions going right to left, top to bottom. Then just pritn out the middle coordinate.
+  * Part 2: This was likewise easy: take the filled grid, then check that the coordinates of lights 1, 2 and 3 are the same delta away from the target positions. If they are, just take the coordinate of 2026 and move it the same distance. The trick is to realize that the grid fill has 8 possible orientations, depending on what point is chosen as the top left corner and which of the two connections is assumed to be the one leading to the second light in the top row. So you have to try them all until you find the right one and only then apply the transform to the 2026 light. 
+
+* Day 7:
+  * Part 1: Easy to find by building up a graph of nodes to dependent
+    nodes based on the three edge types, then recursively resolve
+    positions until the SHOVEL position is found. Luckily, there
+    are no dead ends in the real input.
+  * Part 2: The graph of nodes approach does not work because the recursive
+  search leads to a cycle. So instead, treat the input as a system of
+  linear equations.
+    1. X is at x,y => X = (x,y)
+    2. X is d from Y => X - Y = d
+    3. X is between A and B => 2X - A - B = 0
+  Then build up an index of all equations that mention each variable, and from this find all equations and unknowns that lead from X. Turns out to be a system of equations of size 637 with 730 unknowns, but luckily the solution for X is not one of the free solutions. I had to write a Reduced Row Echelon Form Gauss-Jordan elimination algo. A previous guassian elimination algo I wrote for a previous year turned out to be buggy -- so I removed it and changed the old 2023 solution that had used it to use the new implementation.
