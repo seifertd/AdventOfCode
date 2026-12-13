@@ -1,5 +1,5 @@
 require '../../common/point'
-require '../../common/gaussian'
+require '../../common/rref'
 
 class Solution
   def parse
@@ -25,19 +25,23 @@ class Solution
         [s1_v.y, -s2_v.y, s2_p.y - s1_p.y]
       ]
       debug { "S1: #{s1} S2: #{s2}\n" }
-      begin
-        Gaussian.solve(system)
-        debug { "SOLUTION: #{system}\n" }
-        if system[0][2] > 0 && system[1][2] > 0
-          x = s1_p.x + system[0][2] * s1_v.x
-          y = s1_p.y + system[0][2] * s1_v.y
-          debug { "x=#{x}, y=#{y}\n" }
-          count += 1 if x.between?(min,max) && y.between?(min,max)
-        else
-          debug { "System instersects in the past for one or more stones\n" }
-        end
-      rescue Exception => e
+      solution = RREF.solve(system)
+      debug { "SOLUTION: #{solution}\n" }
+      # A unique crossing needs a pivot in both time columns; otherwise the
+      # paths are parallel (or identical) and are not counted.
+      if solution[0][0..1] != [1, 0] || solution[1][0..1] != [0, 1]
         debug { "Unsolvable system: #{system}\n" }
+        next
+      end
+      t1 = solution[0][2]
+      t2 = solution[1][2]
+      if t1 > 0 && t2 > 0
+        x = s1_p.x + t1 * s1_v.x
+        y = s1_p.y + t1 * s1_v.y
+        debug { "x=#{x}, y=#{y}\n" }
+        count += 1 if x.between?(min,max) && y.between?(min,max)
+      else
+        debug { "System instersects in the past for one or more stones\n" }
       end
     end
     count

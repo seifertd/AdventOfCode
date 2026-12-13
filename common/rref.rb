@@ -4,7 +4,7 @@ module RREF
     m = system.size
     n = system[0].size
     pivot_row = 0
-    (0...n).each do |col|
+    (0...n - 1).each do |col|
       break if pivot_row >= m
       nonzero_row = (pivot_row...m).find { |r| rows[r][col] != 0 }
       next unless nonzero_row
