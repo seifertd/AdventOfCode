@@ -20,6 +20,9 @@ class Solution
       #puts " #{score}"
       score
     end
+    def goal?(p, goal)
+      p.x == goal.x && p.y == goal.y
+    end
     def h_score(from, to, goal)
       1000 + (goal.x - to.x).abs + (goal.y - to.y).abs
     end
@@ -86,7 +89,7 @@ class Solution
   def part2
     map = parse_grid
     debug "#{map}\n"
-    paths = AStar.optimal_path(map, map.start, map.goal, true)
+    paths = AStar.optimal_path(map, map.start, map.goal, all_paths: true)
     debug "Found #{paths.size} optimum paths\n"
     all_steps = paths.flatten.map{|p| Point.new(p.x, p.y)}.uniq
     debug "Containing #{all_steps.size} unique steps\n"
