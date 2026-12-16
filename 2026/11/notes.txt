@@ -1,0 +1,79 @@
+Part 2: 
+
+Let's try to be logical, using sample.txt
+
+acc could be anything to start
+acc = [-inf, +inf]
+
+Line 1: acc = acc + 48 if acc < 460
+[-inf, 459: acc = acc + 48]
+[460, inf: acc]
+
+Line 2: acc = 1538 - acc ... applies to everything
+[-inf, 459: acc = acc + 48; acc = 1538-acc]
+applying the + 48 rule
+[-inf, 507]
+applying the 1538-acc rule:
+1: [1031, inf]
+
+[460, inf: acc; acc = 1538 - acc]
+applying the 1538-acc rule
+2: [-inf, 1078]
+
+Line 3:
+acc = 2109 - acc if acc > 1055
+1.1: [1031, 1054]
+1.2: [1055, inf] => [-inf, 1054]
+2.1: [-inf, 1054]
+2.2: [1055, inf] => [-inf, 1054]
+
+2.2, 2.1 and 1.2 are the same, so we are left with
+3: [-inf, 1054]
+4: [1031, 1054]
+
+Line 4:
+acc = acc + 513
+3.1: [-inf, 1567]
+4.1: [1544, 1567]
+
+Line 5: acc = acc - 8 if acc > 1554
+3.1.1: [-inf, 1554]
+3.1.2: [1555, 1567]
+4.1.1: [1544, 1554]
+4.1.2: [1555, 1567]
+3.1.2 and 4.1.2 are the same:
+1: [-inf, 1554]
+2: [1544, 1554]
+3: [1555, 1567]
+
+Line 6: acc = 3937 - acc
+1: [2383, inf]
+2: [2373, 2383]
+3: [2382, 2370]
+
+Line 7: 4773 - acc if acc > 2385
+1.1: [2383, 2385]
+1.2: [-inf, 2387]
+2: [2373, 2383]
+3: [2382, 2370]
+
+Line 8: acc = acc + 1 if acc > 2380
+D1: [2384, 2386]
+1.2.1: [-inf, 2380]
+1.2.2: [2382, 2388]
+D2.1: [2373, 2380]
+D2.2: [2382, 2384]
+D3.1: [2370, 2380]
+D3.2: [2382, 2383]
+3.2 encompassed by 2.2
+2.1 encompassed by 3.1
+2.2 encompassed by 1.2.2
+1 encompassed by 1.2.2
+3.1 encompassed by 1.2.1
+1: [-inf, 2380]
+2: [2382, 2388]
+
+Line 9: acc = 4765 - acc if acc < 2382
+1: [2385, inf]
+2: [2382, 2388]
+
