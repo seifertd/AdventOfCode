@@ -26,7 +26,7 @@ class Solution
     def h_score(from, to, goal)
       1000 + (goal.x - to.x).abs + (goal.y - to.y).abs
     end
-    def neighbors(to, path)
+    def neighbors(to)
       [
         Point.new(to.x - 1, to.y, 2),
         Point.new(to.x + 1, to.y, 0),

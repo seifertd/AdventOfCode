@@ -22,7 +22,7 @@ class Solution
         score
       end.max
     end
-    def neighbors(tuple, path)
+    def neighbors(tuple)
       n = []
       p_invalid = proc do |p, g_idx| 
         g = self.grids[g_idx]

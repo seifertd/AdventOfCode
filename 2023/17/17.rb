@@ -138,7 +138,7 @@ class CityBlock2 < CityBlock
     self.cols = cols
     self.grid = grid
   end
-  def neighbors(to, path)
+  def neighbors(to)
     new_dirs = nil
     #puts "FINDING NEIGHBORS OF #{to}"
     if to.y == self.rows - 1 && to.x == self.cols - 2 && (to.trail.first != :e || to.trail.last < 3)
