@@ -1,8 +1,10 @@
+require_relative 'priority_queue'
+
 module AStar
   DEBUG = ENV['DEBUG'] && ENV['DEBUG'].include?("astar")
   # grid must implement #neighbors(point, path), #g_score(p1, p2) and #h_score(p1, p2, goal)
   def self.optimal_path(grid, start, finish, options = {all_paths: false, term_proc: nil})
-    queue = [start]
+    queue = PriorityQueue.new.insert(PriorityQueue::Entry.new(0, start))
     path_from = {}
     path_from[start] = [start]
     cost_to = Hash.new{|h,k| h[k] = 1e6}
@@ -12,9 +14,9 @@ module AStar
     found = false
     steps = 0
     while queue.size > 0
-      #current = queue.min{|a,b| priority[a] <=> priority[b]}
-      current = queue.shift
-      if current.x == finish.x && current.y == finish.y 
+      current = queue.next.item
+      at_goal = grid.respond_to?(:goal?) ? grid.goal?(current, finish) : current == finish
+      if at_goal
         finish = current
         found = true
         break
@@ -32,18 +34,7 @@ module AStar
             cost_to[n] = new_cost
             priority[n] = new_cost + grid.h_score(current, n, finish)
             path_from[n] = path_from[current] + [n]
-            q_idx = 0
-            while true
-              if q_idx >= queue.size - 1
-                queue << n
-                break
-              end
-              if priority[queue[q_idx]] > priority[n]
-                queue.insert(q_idx, n)
-                break
-              end
-              q_idx += 1
-            end
+            queue.insert(PriorityQueue::Entry.new(priority[n], n))
           end
         end
       end

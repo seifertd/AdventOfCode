@@ -1,6 +1,15 @@
 class PriorityQueue
+  Entry = Struct.new(:priority, :item) do
+    include Comparable
+    def <=>(other) = priority <=> other.priority
+  end
+
   def initialize
     @heap = [nil]
+  end
+
+  def size
+    @heap.length - 1
   end
 
   def insert(item)
