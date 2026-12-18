@@ -92,7 +92,7 @@ Point = Struct.new(:x, :y, :z) do
       elsif dy < 0
         :nw
       else
-        :nw
+        :sw
       end
     else
       if dy == 0
