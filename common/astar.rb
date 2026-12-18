@@ -32,7 +32,7 @@ module AStar
   DEBUG = ENV['DEBUG'] && ENV['DEBUG'].include?("astar")
   def self.optimal_path(grid, start, finish, options = {all_paths: false, term_proc: nil})
     queue = PriorityQueue.new.insert(PriorityQueue::Entry.new(0, start))
-    cost_to = Hash.new{|h,k| h[k] = 1e6}
+    cost_to = Hash.new{|h,k| h[k] = Float::INFINITY}
     # Best predecessors of each node. The first is the one used to build its path.
     prev = Hash.new{|h,k| h[k] = Array.new}
     wants_path = grid.method(:neighbors).arity != 1
