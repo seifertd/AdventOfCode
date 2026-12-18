@@ -36,21 +36,23 @@ class Solution
     end
     nil
   end
-  def all(num = 0, results = Set.new, ops)
-    puts "RESULTS: #{results.size}"
-    return if results.include?(num)
-    results << num
-    return if num > 9999
-    ops.each do |op|
-      next_val = calc(num, op)
-      return if next_val > 9999
-      if next_val == num
-        results << next_val
-        return
+  def all(ops)
+    results = Set.new
+    queue = [0]
+    loop do 
+      debug { "RESULTS: #{results.size} queue: #{queue.size}\n" }
+      num = queue.shift
+      results << num unless num > 9999
+      ops.each do |op|
+        next_val = calc(num, op)
+        if next_val > 9999
+          next
+        end
+        queue << next_val unless results.include?(next_val)
       end
-      all(next_val, results, ops)
+      break if queue.empty?
     end
-    all(num+1, results, ops)
+    results
   end
   def part1
     ops = input.map(&:to_s).join.scan(/\[([^\]]+)\]/).map do |m|
@@ -71,9 +73,7 @@ class Solution
     ops = input.map(&:to_s).join.scan(/\[([^\]]+)\]/).map do |m|
       m.first
     end
-    results = Set.new
-    all(0, results, ops)
-    puts "RESULTS: #{results.sort}"
+    results = all(ops)
     results.to_a.sum
   end
   def input
