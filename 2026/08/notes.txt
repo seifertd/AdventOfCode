@@ -1,0 +1,41 @@
+0: abcde
+1: abcdea
+2: abcdeacb
+3: abcdeacbedc
+4: abcdeacbedccaed
+5: abcdeacbedccaedebcae
+
+chunk      0 1  2   3    4     5
+                               1
+char idx   0 21 432 6543 87654 098765
+     abcde a cb edc caed ebcae cdebca
+                                ^
+                               idx:21
+
+char idx of start of chunk N: N*2
+char idx of end of chunk N: N
+
+for arbitrary index p (say 21 above), what chunk is it in?
+string length increases by n? (arithmetic sum) each chunk
+
+Length of string:
+
+0    Seed.length              => 5 indexes: 0-4
+1     5 + len of chunk 1 = 1 =>  6 indexes: 5-5     start index = 5 + (chunk num - 1)? = 5 + 0 = 5
+2     6 + len of chunk 2 = 2 =>  8 indexes: 6-7     start index = 5 + (chunk num - 1)? = 5 + 1 = 6
+3     8 + len of chunk 3 = 3 => 11 indexes: 8-10    start index = 5 + (chunk num - 1)? = 5 + 3 = 8
+4    11 + len of chunk 4 = 4 => 15 indexes: 11-14   start index = 5 + (chunk num - 1)? = 5 + 6 = 11
+5    15 + len of chunk 5 = 5 => 20 indexes: 15-19   start index = 5 + (chunk num - 1)? = 5 + 10 = 15
+6    20 + len of chunk 6 = 6 => 26 indexes: 20-25   start index = 5 + (chunk num - 1)? = 5 + 15 = 20
+
+index p = 21.  chunk n starts at index 5 + n? (n starting at 0) n? = arithmetic sum of n
+= n(n+1)/2
+Reverse of arithmetic sum is chunk n = (sqrt(1 + 8(p - 5)) - 1) / 2 = 5 => chunk num 6
+ Ruby: (Integer.sqrt(1 + 8*(21-5)) - 1) / 2
+
+previous index of index of p = 21
+  we are 1 more than the start index of chunk 6
+
+  char idx of (chunk - 1) (back to zero based from above) = 10 - delta = 10 - 1 = 9
+
+this is > 4 so we repeat until we get an index <= 4 and read it from the seed

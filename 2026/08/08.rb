@@ -1,5 +1,5 @@
 class Solution
-  def part1
+  def parse
     seed, start, length = nil
     input do |line|
       if seed.nil?
@@ -11,12 +11,13 @@ class Solution
       end
     end
     debug { "SEED: #{seed} START: #{start} LEN: #{length}\n" }
+    return [seed, start, length]
+  end
+  def part1
+    seed, start, length = parse
     n = 0
-    src_to_target = {}
     loop do
       source = seed[n, n+1]
-      src_to_target[source] = source.reverse
-      debug { "#{source[0,9].ljust(20)}(#{source[8]})(#{seed[-1]})#{source.reverse[0,8].rjust(20)}\n" }
       seed << source.reverse
       if seed.length >= start + length
         debug { "SEED:\n#{seed}\n" }
@@ -28,7 +29,19 @@ class Solution
     seed
   end
   def part2
-    raise "part2 solution not implemented"
+    seed, start, length = parse
+    ans = ''
+    # Based on notes.txt
+    length.times do |pw_idx|
+      curr_idx = start + 100000000000000 - 1 + pw_idx
+      while curr_idx >= seed.length
+        chunk = (Integer.sqrt(1 + 8 * ( curr_idx - seed.length ) ) - 1 ) / 2
+        offset = curr_idx - (seed.length + chunk * (chunk + 1) / 2)
+        curr_idx = 2 * chunk - offset
+      end
+      ans << seed[curr_idx]
+    end
+    ans
   end
   def input
     if block_given?
