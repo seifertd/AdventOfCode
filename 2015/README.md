@@ -106,3 +106,18 @@ Notes, Blunders and Victories
   relationship in the answer, which to this day, I still don't 
   understand fully. Formal grammars and such.
 
+* Day 20: 
+
+* Day 21: Both parts the same problem from two sides. The hard part 
+about this one is to be able to model the shop using a struct that
+exposes all the attributes, then come up with a concept of a loadout:
+the combination of weapon, optional armor and up to 2 optional rings
+the user carries into battle. Calculating all such combos was 
+very easy with a dynamic language like ruby that supports calculating
+Cartesian products of arrays with a built in method. There was some
+fiddling about with setting up the inputs to the Cartesian product
+such that one of the armor options was nothing and one of the rings
+option was likewise nothing. Then some including of loadouts that
+give either a win or a loss, calculating the cost of the loadout and
+returning either the min or the max of that. Pure brute force that
+even in 2015 was doable.
