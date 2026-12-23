@@ -1,0 +1,13 @@
+Feel like this is solvable using a queue, similar to how 2026 Day 05
+worked:
+
+State is {:player, :boss, :active_spells)
+We have a queue of states being worked on
+We keep morphing the state per active_spells and then pick each
+possible action to perform. If any state so reached has already
+been looked at, we drop it. If player mana drops below 53, we drop the
+state.  We hold on to the state where we win with min mana, updating
+it as new winning states come in with lower spent mana. We drop any
+states whose spent mana is greater than this best state.
+
+Will the queue still blow up?
